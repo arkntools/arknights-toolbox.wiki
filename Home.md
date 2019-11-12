@@ -26,6 +26,12 @@ npm run lint
 
 See [Configuration Reference](https://cli.vuejs.org/config/).
 
+## Update arknights data
+
+```bash
+npm run update-data
+```
+
 ## Github Actions
 
 目前这块还在试探，坑比较多，用于自动构建和更新方舟数据，如果不需要建议删除`.github/workflows`
