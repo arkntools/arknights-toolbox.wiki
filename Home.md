@@ -1,4 +1,4 @@
-## 项目部署
+## Project setup
 
 ```bash
 npm install
