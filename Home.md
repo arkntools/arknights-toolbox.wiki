@@ -39,8 +39,8 @@ npm run update-data
 当你 fork 本项目后需要设置以下 secrets 来启用相应功能
 
 - 自动构建：当更新源码 `src/**` `public/**` 后自动构建并发布到 GitHub Pages 或同步到其他远程仓库
-  - `ENABLE_AUTO_DEPLOY`：脸滚键盘以启用，自动构建并推送到`gh-pages`分支
+  - `ACCESS_TOKEN`：[在此处创建](https://github.com/settings/tokens)，仅勾选 repo 即可
   - `CNAME`：GitHub Pages 的 CNAME
   - `REMOTE_URL`：填写后可以将`dist`推送到该远程仓库，用户名和密码自然要包含在 URL 中，如果用户名中有`@`需要替换成`%40`
-- 自动更新方舟数据
-  - `ENABLE_AUTO_UPDATE`：脸滚键盘以启用，每周会自动更新数据并推送回项目（但不会触发自动构建的 workflow，有待改进）
+- ~自动更新方舟数据~ 已弃用  
+  由于 GitHub Actions 的诸多限制导致实现起来非常麻烦，并且定时任务对于 fork 来说无疑就是个累赘，所以还不如自己拿台机器定时更新推送（
