@@ -43,4 +43,4 @@ npm run update-data
   - `CNAME`：GitHub Pages 的 CNAME
   - `REMOTE_URL`：填写后可以将`dist`推送到该远程仓库，用户名和密码自然要包含在 URL 中，如果用户名中有`@`需要替换成`%40`
 - 自动更新方舟数据
-  - `ENABLE_AUTO_UPDATE`：设置为`1`以启用，每周一凌晨四点会自动更新数据并推送回项目
+  - `ENABLE_AUTO_UPDATE`：设置为`1`以启用，每周会自动更新数据并推送回项目（但不会触发自动构建的 workflow，有待改进）
