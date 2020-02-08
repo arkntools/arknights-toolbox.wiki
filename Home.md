@@ -28,7 +28,8 @@ yarn run build
 or
 
 ```bash
-# VUE_APP_REPOSITORY in .env must be setted correctly before using this
+# VUE_APP_REPOSITORY in .env must be setted correctly before using this.
+# Different from the command above, it will let SW precache from jsDelivr CDN.
 yarn run build:cdn
 ```
 
