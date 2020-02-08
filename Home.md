@@ -8,6 +8,11 @@
 yarn install
 ```
 
+### [IMPORTANT] Edit `.env` file
+
+- `VUE_APP_GTAG` - Google Analytics gtag ID, set to empty if you don't need it.
+- `VUE_APP_REPOSITORY` - GitHub respository and branch, must be setted if you want to be able to load images or precache resourses from jsDelivr CDN.
+
 ### Compiles and hot-reloads for development
 
 ```bash
@@ -18,6 +23,13 @@ yarn run serve
 
 ```bash
 yarn run build
+```
+
+or
+
+```bash
+# VUE_APP_REPOSITORY in .env must be setted correctly before use this
+yarn run build:cdn
 ```
 
 ### Lints and fixes files
@@ -34,6 +46,13 @@ See [Configuration Reference](https://cli.vuejs.org/config/).
 
 ```bash
 yarn run update-data
+```
+
+or
+
+```bash
+git clone https://github.com/Kengxxiao/ArknightsGameData ../ArknightsGameData
+yarn run update-data:local
 ```
 
 ## Github Actions
