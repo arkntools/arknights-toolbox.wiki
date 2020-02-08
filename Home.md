@@ -28,7 +28,7 @@ yarn run build
 or
 
 ```bash
-# VUE_APP_REPOSITORY in .env must be setted correctly before use this
+# VUE_APP_REPOSITORY in .env must be setted correctly before using this
 yarn run build:cdn
 ```
 
