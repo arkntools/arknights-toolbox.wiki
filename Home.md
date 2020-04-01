@@ -69,7 +69,7 @@ yarn run update-data:local
 
 当你 fork 本项目后可以前往 Actions 启用，并设置以下 secrets 来使用相应功能
 
-- 自动构建：当更新源码 `src/**` `public/**` 后自动构建并发布到 GitHub Pages 或同步到其他远程仓库
+- 自动构建：当更新源码 `src/**` `public/**` 等（具体看 workflow 配置文件）后自动构建并发布到 GitHub Pages 或同步到其他远程仓库
   - `ACCESS_TOKEN`：[在此处创建](https://github.com/settings/tokens)，仅勾选 repo 即可
   - `CNAME`：GitHub Pages 的 CNAME
   - `REMOTE_URL`：填写后可以将`dist`推送到该远程仓库（注意，为强制推送，填前请三思），用户名和密码自然要包含在 URL 中，如果用户名中有`@`需要替换成`%40`
