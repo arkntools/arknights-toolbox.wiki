@@ -43,10 +43,17 @@ yarn run lint
 
 See [Configuration Reference](https://cli.vuejs.org/config/).
 
-## Update arknights data
+## Update Arknights game data
 
 ```bash
 yarn run update-data
+```
+
+or
+
+```bash
+# Recommend in China
+yarn run update-data:cdn
 ```
 
 or
