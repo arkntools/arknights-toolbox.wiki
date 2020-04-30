@@ -11,7 +11,7 @@ yarn install
 ### [IMPORTANT] Edit `.env` file
 
 - `VUE_APP_GTAG` - Google Analytics gtag ID, set to empty if you don't need it.
-- `VUE_APP_REPOSITORY` - GitHub respository and branch of dist, must be setted if you want to be able to load images or precache resourses from jsDelivr CDN.
+- `VUE_APP_CDN` - CDN URL of static resources.
 
 ### Compiles and hot-reloads for development
 
@@ -21,15 +21,19 @@ yarn run serve
 
 ### Compiles and minifies for production
 
+#### Normal
+
 ```bash
 yarn run build
 ```
 
-or
+#### Use CDN
+
+- `VUE_APP_CDN` in .env must be setted correctly before using this.
+- Different from the command above, it will let SW load and precache resources from CDN specified by you.
+- `index.html`, `manifest.json`, `service-worker.js` will not be loaded from CDN due to some limitations of PWA.
 
 ```bash
-# VUE_APP_REPOSITORY in .env must be setted correctly before using this.
-# Different from the command above, it will let SW precache from jsDelivr CDN.
 yarn run build:cdn
 ```
 
