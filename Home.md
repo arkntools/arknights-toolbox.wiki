@@ -26,6 +26,13 @@ yarn run build
 - `VUE_APP_CDN` - Optional, CDN URL of static resources.
 - `USE_CDN` - Optional, set to `true` if you want to let SW load and precache resources from CDN specified by `VUE_APP_CDN`.
 
+#### Vercel ENV
+
+- `OCRSPACE_API_KEY` - Optional, API Key of [ocr.space](http://ocr.space/), default is `helloworld` if not set.
+- `BAIDUBCE_API_KEY` and `BAIDUBCE_SECRET_KEY` - Optional, [Baidu OCR](https://ai.baidu.com/tech/ocr) will be used if both of them are set.
+
+* Baidu OCR will not be used to recognize English due to its low accuracy in English OCR.
+
 #### About `USE_CDN`
 
 - `VUE_APP_CDN` must be setted before enable it.
