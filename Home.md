@@ -31,7 +31,7 @@ yarn run build
 - `OCRSPACE_API_KEY` - Optional, API Key of [ocr.space](http://ocr.space/), default is `helloworld` if not set.
 - `BAIDUBCE_API_KEY` and `BAIDUBCE_SECRET_KEY` - Optional, [Baidu OCR](https://ai.baidu.com/tech/ocr) will be used if both of them are set.
 
-* Baidu OCR will not be used to recognize English due to its low accuracy in English OCR.
+\* Baidu OCR will not be used to recognize English due to its low accuracy in English OCR.
 
 #### About `USE_CDN`
 
