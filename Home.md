@@ -64,15 +64,15 @@ yarn run update-data:cdn
 or
 
 ```bash
-git clone https://github.com/Kengxxiao/ArknightsGameData ../ArknightsGameData
+git clone https://github.com/Kengxxiao/ArknightsGameData --depth=1 ../ArknightsGameData
 yarn run update-data:local
 ```
 
 ## Github Actions
 
-Used for automatic build and deploy to GitHub Pages, please ignore if not needed.
+Used to deploy to GitHub Pages automatically, please ignore if not needed.
 
-After forking this repo, you can enable it on Actions Page, and set the following secrets:
+After forking this repo, you can enable it on "Actions" page, and set the following secrets:
 
 - `ACCESS_TOKEN`: [Create here](https://github.com/settings/tokens)，just check "repo".
 - `CNAME`: GitHub Pages CNAME
@@ -97,14 +97,15 @@ After forking this repo, you can enable it on Actions Page, and set the followin
 | b |+-------------------------------------+    | Workflow: Check Issue
 |   |+-------------------------------------+    | & Update Data & Push
 |   ||                                     +<---+
-|   ||      Tsuk1ko/arknights-toolbox      |
-|   ||                                     +----+
-+---++--------+----------------------------+    | Vercel APP:
-              |  Workflow: Build & Deploy       | Build & Deploy
-              v                                 v
-+-------------+---------------------+ +---------+----------------------+
-|                                   | |                                |
-| GitHub Pages: arkn-gh.lolicon.app | |    Vercel: arkn.lolicon.app    |
-|                                   | |                                |
-+-----------------------------------+ +--------------------------------+
+|   ||     arkntools/arknights-toolbox     |
+|   ||                                     +
++---++-------------+-----------------------+
+                   |
+                   |  Workflow: Build & Deploy
+                   v
+     +-------------+-----------------------+
+     |                                     |
+     |   GitHub Pages: arkn.lolicon.app    |
+     |                                     |
+     +-------------------------------------+
 ```
