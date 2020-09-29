@@ -25,6 +25,8 @@ yarn run build
 - `VUE_APP_GTAG` - Optional, Google Analytics gtag ID.
 - `VUE_APP_CDN` - Optional, CDN URL of static resources.
 - `USE_CDN` - Optional, set to `true` if you want to let SW load and precache resources from CDN specified by `VUE_APP_CDN`.
+  - `VUE_APP_CDN` must be setted before enable it.
+  - Because of some limitations of PWA, some files will be specially processed to ensure that `index.html`, `manifest.json`, `service-worker.js` will not be loaded from CDN.
 
 #### Vercel ENV
 
@@ -32,11 +34,6 @@ yarn run build
 - `BAIDUBCE_API_KEY` and `BAIDUBCE_SECRET_KEY` - Optional, [Baidu OCR](https://ai.baidu.com/tech/ocr) will be used if both of them are set.
 
 \* Baidu OCR will only be used to recognize Chinese.
-
-#### About `USE_CDN`
-
-- `VUE_APP_CDN` must be setted before enable it.
-- Because of some limitations of PWA, some files will be specially processed to ensure that `index.html`, `manifest.json`, `service-worker.js` will not be loaded from CDN.
 
 ### Lints and fixes files
 
