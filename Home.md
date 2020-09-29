@@ -71,7 +71,7 @@ Used to deploy to GitHub Pages automatically, please ignore if not needed.
 
 After forking this repo, you can enable it on "Actions" page, and set the following secrets:
 
-- `ACCESS_TOKEN`: [Create here](https://github.com/settings/tokens)，just check "repo".
+- `ACCESS_TOKEN`: [Create here](https://github.com/settings/tokens), just check "repo".
 - `CNAME`: GitHub Pages CNAME
 - `GTAG`: Corresponding to ENV `VUE_APP_GTAG`
 - `CDN`: Corresponding to ENV `VUE_APP_CDN`
