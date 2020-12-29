@@ -25,10 +25,10 @@ yarn run build
 #### ENV
 
 - `VUE_APP_GTAG` - Optional, Google Analytics gtag ID.
-- `VUE_APP_CDN` - Optional, CDN URL of static resources.
-- `USE_CDN` - Optional, set to `true` if you want to let SW load and precache resources from CDN specified by `VUE_APP_CDN`.
+- `VUE_APP_CDN` - Optional, CDN URL of static resources, usually ends with a slash `\`.
+- `USE_CDN` - Optional, set it to `true` if you want to let website load and service worker precache resources from CDN specified by `VUE_APP_CDN`.
   - `VUE_APP_CDN` must be setted before enable it.
-  - Because of some limitations of PWA, some files will be specially processed to ensure that `index.html`, `manifest.json`, `service-worker.js` will not be loaded from CDN.
+  - Because of some limitations of PWA, some files will be automatically processed to ensure that `index.html`, `manifest.json`, `service-worker.js` will not be loaded from CDN.
 
 #### Vercel ENV
 
@@ -56,7 +56,7 @@ yarn run update-data
 or
 
 ```bash
-# Recommend in China
+# Load data through jsDelivr CDN, recommend in China, but sometimes may be out of date due to cache
 yarn run update-data:cdn
 ```
 
@@ -64,6 +64,8 @@ or
 
 ```bash
 git clone https://github.com/Kengxxiao/ArknightsGameData --depth=1 ../ArknightsGameData
+# Alternate data, will be used when there are some errors in Kengxxiao/ArknightsGameData
+# git clone https://github.com/Dimbreath/ArknightsData --depth=1 ../ArknightsData
 yarn run update-data:local
 ```
 
@@ -74,7 +76,6 @@ Used to deploy to GitHub Pages automatically, please ignore if not needed.
 After forking this repo, you can enable it on "Actions" page, and set the following secrets:
 
 - `ACCESS_TOKEN`: [Create here](https://github.com/settings/tokens), just check "repo".
-- `CNAME`: GitHub Pages CNAME
 - `GTAG`: Corresponding to ENV `VUE_APP_GTAG`
 - `CDN`: Corresponding to ENV `VUE_APP_CDN`
 - `USE_CDN`: Corresponding to ENV `USE_CDN`
