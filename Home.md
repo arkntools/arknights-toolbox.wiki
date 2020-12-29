@@ -25,8 +25,8 @@ yarn run build
 #### ENV
 
 - `VUE_APP_GTAG` - Optional, Google Analytics gtag ID.
-- `VUE_APP_CDN` - Optional, CDN URL of static resources, usually ends with a slash `\`.
-- `USE_CDN` - Optional, set it to `true` if you want to let website load and service worker precache resources from CDN specified by `VUE_APP_CDN`.
+- `VUE_APP_CDN` - Optional, CDN URL of static resources, usually ends with a slash `\`. Only images will be loaded from CDN.
+- `USE_CDN` - Optional, set it to `true` if you also want to let website load and service worker precache all resources (not only images, but also js, css) from CDN specified by `VUE_APP_CDN`.
   - `VUE_APP_CDN` must be setted before enable it.
   - Because of some limitations of PWA, some files will be automatically processed to ensure that `index.html`, `manifest.json`, `service-worker.js` will not be loaded from CDN.
 
@@ -56,7 +56,7 @@ yarn run update-data
 or
 
 ```bash
-# Load data through jsDelivr CDN, recommend in China, but sometimes may be out of date due to cache
+# Load data from jsDelivr CDN, recommend in China, but sometimes may be out of date due to cache
 yarn run update-data:cdn
 ```
 
