@@ -1,8 +1,11 @@
 不太建议您阅读或学习本项目的代码，这是我在初学 vue 时边学边写的实践成品，很多地方都不够优雅；例如开发初期缺乏组件化思想，导致单页文件十分长，HTML 层级很多，可能会让您看得头晕眼花；又例如我上来就拿着 mdui 一通写，过了一年才发现有 vuetify，但是已经太迟了啊，我已经写了好多定制的样式了，全换过去再调一遍 UI 不如杀了我（
 
-重构有想过，但仅仅只是想过
+完全重构可能是指望不上了，但我正在一点点地拆分模块以改善开发体验
 
-工具箱成型后加入了越来越多的功能（主要是材料计算那块），重构成本变得越来越大，我写着写着毕业了社畜了也越来越懒，这简直就是个恶性循环，所以算了，随它去吧
+## ⚠️ Notice
+
+- **Thu, 22 Apr 2021 05:40 GMT**  
+In order to facilitate development and maintenance, this repository has been rewritten to delete large files from git history such as deleted images.
 
 ## Project setup
 
