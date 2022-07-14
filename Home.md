@@ -60,8 +60,6 @@ or
 
 ```bash
 git clone https://github.com/Kengxxiao/ArknightsGameData --depth=1 ../ArknightsGameData
-# Alternate data, will be used when there are some errors in Kengxxiao/ArknightsGameData
-# git clone https://github.com/Dimbreath/ArknightsData --depth=1 ../ArknightsData
 yarn run update-data:local
 ```
 
@@ -71,7 +69,6 @@ Used to deploy to GitHub Pages automatically, please ignore if not needed.
 
 After forking this repo, you can enable it on "Actions" page, and set the following secrets:
 
-- `ACCESS_TOKEN`: [Create here](https://github.com/settings/tokens), just check "repo".
 - `GTAG`: Corresponding to ENV `VUE_APP_GTAG`
 - `CDN`: Corresponding to ENV `VUE_APP_CDN`
 - `USE_CDN`: Corresponding to ENV `USE_CDN`
