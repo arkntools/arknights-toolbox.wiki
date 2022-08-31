@@ -1,5 +1,6 @@
-JSON format follows ID:quantity key value pair, like this:
+JSON 格式遵循 `ID:quantity` 键值对，像这样：
 
+```json
 {
   "30011": 201,
   "30012": 335,
@@ -28,7 +29,8 @@ JSON format follows ID:quantity key value pair, like this:
   "30104": 9,
   "30115": 2
 }
+```
 
-Material ID comes from Arknights game data (for example [Kengxxiao/ArknightsGameData](https://github.com/Kengxxiao/ArknightsGameData)).
+材料 ID 来自明日方舟游戏数据（例如 [Kengxxiao/ArknightsGameData](https://github.com/Kengxxiao/ArknightsGameData)）
 
-If you want me to support more formats, please submit issue.
+如果你希望我支持更多 JSON 格式，请提交 issue
