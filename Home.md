@@ -25,14 +25,6 @@ yarn run serve
 yarn run build
 ```
 
-#### ENV
-
-- `VUE_APP_GTAG` - Optional, Google Analytics gtag ID.
-- `VUE_APP_CDN` - Optional, CDN URL of static resources, usually ends with a slash `/`. Only images will be loaded from CDN.
-- `USE_CDN` - Optional, set it to `true` if you also want to let website load and service worker precache all resources (not only images, but also js, css) from CDN specified by `VUE_APP_CDN`.
-  - `VUE_APP_CDN` must be setted before enable it.
-  - Because of some limitations of PWA, some files will be automatically processed to ensure that `index.html`, `manifest.json`, `service-worker.js` will not be loaded from CDN.
-
 ### Lints and fixes files
 
 ```bash
@@ -63,6 +55,14 @@ git clone https://github.com/Kengxxiao/ArknightsGameData --depth=1 ../ArknightsG
 yarn run update-data:local
 ```
 
+## Environment variables
+
+- `VUE_APP_GTAG` - Optional, Google Analytics gtag ID.
+- `VUE_APP_CDN` - Optional, CDN URL of static resources, usually ends with a slash `/`. Only images will be loaded from CDN.
+- `USE_CDN` - Optional, set it to `true` if you also want to let website load and service worker precache all resources (not only images, but also js, css) from CDN specified by `VUE_APP_CDN`.
+  - `VUE_APP_CDN` must be setted before enable it.
+  - Because of some limitations of PWA, some files will be automatically processed to ensure that `index.html`, `manifest.json`, `service-worker.js` will not be loaded from CDN.
+
 ## Github Actions
 
 Used to deploy to GitHub Pages automatically, please ignore if not needed.
@@ -72,3 +72,5 @@ After forking this repo, you can enable it on "Actions" page, and set the follow
 - `GTAG`: Corresponding to ENV `VUE_APP_GTAG`
 - `CDN`: Corresponding to ENV `VUE_APP_CDN`
 - `USE_CDN`: Corresponding to ENV `USE_CDN`
+
+Then go to Settings - Pages - Build and deployment - Source, select "GitHub Actions".
