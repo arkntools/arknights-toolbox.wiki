@@ -1,4 +1,4 @@
-JSON 格式遵循 `ID:quantity` 键值对，像这样：
+JSON 格式遵循 `ID:数量` 键值对，像这样：
 
 ```json
 {
