@@ -1,6 +1,6 @@
 不太建议您阅读或学习本项目的代码，这是我在初学 vue 时边学边写的实践成品，很多地方都不够优雅；例如开发初期缺乏组件化思想，导致单页文件十分长，HTML 层级很多，可能会让您看得头晕眼花；又例如我上来就拿着 mdui 一通写，过了一年才发现有 vuetify，但是已经太迟了啊，我已经写了好多定制的样式了，全换过去再调一遍 UI 不如杀了我（
 
-完全重构可能是指望不上了，但我正在一点点地拆分模块以改善开发体验
+完全重构 ~可能是指望不上了~ 可能有戏
 
 ## ⚠️ Notice
 
@@ -10,65 +10,63 @@ In order to facilitate development and maintenance, this repository has been rew
 ## Project setup
 
 ```bash
-yarn install
+yarn
 ```
 
 ### Compiles and hot-reloads for development
 
 ```bash
-yarn run serve
+yarn serve
 ```
 
 ### Compiles and minifies for production
 
 ```bash
-yarn run build
+yarn build
 ```
 
 ### Lints and fixes files
 
 ```bash
-yarn run lint
+yarn lint
 ```
 
 ### Customize configuration
 
 See [Configuration Reference](https://cli.vuejs.org/config/).
 
-## Update Arknights game data
+## Use local resources
+
+By default it will use online resources from [data-cf.arkntools.app](https://data-cf.arkntools.app).
+
+If you want to use local resources for better development, follow the command below (linux example):
 
 ```bash
-yarn run update-data
-```
-
-or
-
-```bash
-# Load data from jsDelivr CDN, recommend in China, but sometimes may be out of date due to cache
-yarn run update-data:cdn
-```
-
-or
-
-```bash
-git clone https://github.com/Kengxxiao/ArknightsGameData --depth=1 ../ArknightsGameData
-yarn run update-data:local
+echo "VUE_APP_DATA_BASE_URL=" >> .env.local
+cd ..
+git clone https://github.com/arkntools/arknights-toolbox-data.git --depth=1
+cd arknights-toolbox-data
+yarn
+yarn build
 ```
 
 ## Environment variables
 
+You can create `.env.local` file to set environment variables during development.
+
+- `VUE_APP_DATA_BASE_URL` - Required, specifies where toolbox data are loaded from.
+  - By default it is set to `https://data-cf.arkntools.app` in `.env` file. It can be override by system environment variable.
+  - You can set it to empty during development to use local data (see above).
 - `VUE_APP_GTAG` - Optional, Google Analytics gtag ID.
-- `VUE_APP_CDN` - Optional, CDN URL of static resources, usually ends with a slash `/`. Only images will be loaded from CDN.
-- `USE_CDN` - Optional, set it to `true` if you also want to let website load and service worker precache all resources (not only images, but also js, css) from CDN specified by `VUE_APP_CDN`.
-  - `VUE_APP_CDN` must be setted before enable it.
+- `VUE_APP_CDN` - Optional, CDN URL of static resources, usually ends with a slash `/`. Most static resources (js, css) will be loaded from CDN.
   - Because of some limitations of PWA, some files will be automatically processed to ensure that `index.html`, `manifest.json`, `service-worker.js` will not be loaded from CDN.
 
 ## Deploy to GitHub Pages automatically
 
 After forking this repo, you can enable GitHub Actions on "Actions" page, and set the following secrets:
 
-- `GTAG`: Corresponding to ENV `VUE_APP_GTAG`
-- `CDN`: Corresponding to ENV `VUE_APP_CDN`
-- `USE_CDN`: Corresponding to ENV `USE_CDN`
+- `DATA_BASE_URL`: Corresponding to environment variable `VUE_APP_DATA_BASE_URL`
+- `GTAG`: Corresponding to environment variable `VUE_APP_GTAG`
+- `CDN`: Corresponding to environment variable `VUE_APP_CDN`
 
 Then go to Settings - Pages - Build and deployment - Source, select "GitHub Actions".
