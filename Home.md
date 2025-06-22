@@ -37,7 +37,7 @@ See [Configuration Reference](https://cli.vuejs.org/config/).
 
 ## Use local resources
 
-By default it will use online resources from [data-cf.arkntools.app](https://data-cf.arkntools.app).
+By default it will use online resources from [data-eo.arkntools.app](https://data-eo.arkntools.app/check.json).
 
 If you want to use local resources for better development, follow the command below (linux example):
 
@@ -48,15 +48,18 @@ git clone https://github.com/arkntools/arknights-toolbox-data.git --depth=1
 cd arknights-toolbox-data
 yarn
 yarn build
+# Then return to arknights-toolbox and run dev
 ```
 
 ## Environment variables
 
-You can create `.env.local` file to set environment variables during development.
+You can create `.env.local` file to set or override environment variables during development. All required values have defaults in the `.env` file, so you don't need to specify them in `.env.local`.
 
 - `VUE_APP_DATA_BASE_URL` - Required, specifies where toolbox data are loaded from.
   - By default it is set to `https://data-cf.arkntools.app` in `.env` file. It can be override by system environment variable.
   - You can set it to empty during development to use local data (see above).
+- `VUE_APP_JSON_STORAGE_SERVER` - Optional, address of the [arkntools/json-storage](https://github.com/arkntools/json-storage) service.
+- `VUE_APP_PROXY_SERVER` - Optional, address of the [arkntools/proxy-worker](https://github.com/arkntools/proxy-worker) service.
 - `VUE_APP_GTAG` - Optional, Google Analytics gtag ID.
 - `VUE_APP_CDN` - Optional, CDN URL of static resources, usually ends with a slash `/`. Most static resources (js, css) will be loaded from CDN.
   - Because of some limitations of PWA, some files will be automatically processed to ensure that `index.html`, `manifest.json`, `service-worker.js` will not be loaded from CDN.
@@ -66,6 +69,8 @@ You can create `.env.local` file to set environment variables during development
 After forking this repo, you can enable GitHub Actions on "Actions" page, and set the following secrets:
 
 - `DATA_BASE_URL`: Corresponding to environment variable `VUE_APP_DATA_BASE_URL`
+- `JSON_STORAGE_SERVER`: Corresponding to environment variable `VUE_APP_JSON_STORAGE_SERVER`
+- `PROXY_SERVER`: Corresponding to environment variable `VUE_APP_PROXY_SERVER`
 - `GTAG`: Corresponding to environment variable `VUE_APP_GTAG`
 - `CDN`: Corresponding to environment variable `VUE_APP_CDN`
 
